@@ -218,7 +218,9 @@ const r=t.getBoundingClientRect();go(cur+(e.clientX-r.left<r.width*.3?-1:1))});
 document.getElementById('prev').onclick=()=>go(cur-1);
 document.getElementById('next').onclick=()=>go(cur+1);
 P.onclick=()=>{if(!run&&cur===C.length-1)go(0);playing(!run)};
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+addEventListener('keydown',e=>{const k=e.key,av=['ArrowRight','ArrowDown','PageDown',' ','Enter'],at=['ArrowLeft','ArrowUp','PageUp','Backspace'];
+if(k==='F5'){e.preventDefault();document.documentElement.requestFullscreen?.().catch(()=>{});return}
+if(!av.includes(k)&&!at.includes(k))return;e.preventDefault();if(!e.repeat)go(cur+(av.includes(k)?1:-1))});
 addEventListener('resize',()=>t.scrollTo({left:cur*t.clientWidth}));
 function tick(now){const dt=last?now-last:0;last=now;
 if(run&&cur>=0&&!C[cur].querySelector('.res')){{el+=dt;F[cur].style.width=Math.min(100,el/90)+'%';if(el>=9000){el=0;go(cur<C.length-1?cur+1:0)}}}
